@@ -1,0 +1,44 @@
+# Upgrading Tailwind CSS to v4 with Vite
+
+The objective is to implement and update Tailwind CSS to the new v4 version using Vite in the `client` directory.
+
+## Current State
+- The project has a [tailwind.config.js](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/tailwind.config.js) with custom colors, fonts, and animations.
+- The project's [src/index.css](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/src/index.css) uses the old v3 `@tailwind` directives.
+- `tailwindcss` and `@tailwindcss/vite` need to be installed in `client`.
+
+## Proposed Changes
+
+### Client Setup
+- Run `npm install tailwindcss @tailwindcss/vite` in the `client` directory.
+
+### [client/vite.config.js](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/vite.config.js)
+- Import `@tailwindcss/vite` and add it to the Vite plugins array.
+
+### [client/tailwind.config.js](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/tailwind.config.js)
+- Delete [tailwind.config.js](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/tailwind.config.js) as Tailwind v4 uses CSS for configuration.
+
+### [client/src/index.css](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/src/index.css)
+- Replace `@tailwind base; @tailwind components; @tailwind utilities;` with `@import "tailwindcss";`.
+- Migrate the custom theme configuration from [tailwind.config.js](file:///c:/Users/Gowri%20Praveen/OneDrive/Documents/college-project/client/tailwind.config.js) to CSS variables inside an `@theme` block. This includes custom colors, fonts, border radius, and animations.
+- `@theme` block in v4 maps JS config keys to CSS variables. For instance:
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-nv-bg: #080808;
+  --color-nv-surface: #111111;
+  /* ... */
+  --font-display: 'Sora', 'sans-serif';
+  /* ... */
+}
+```
+
+## Verification Plan
+
+### Automated Tests
+1. Run `npm run build` in the `client` directory to ensure the Vite build successfully compiles the CSS.
+
+### Manual Verification
+1. Start `npm run dev` in the `client` directory.
+2. Load the client application in the browser and visually confirm that the styling, custom colors, fonts, and animations are still applied correctly.
